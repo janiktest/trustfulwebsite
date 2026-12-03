@@ -16,7 +16,7 @@
 
   function render(btn) {
     var dark = current() === 'dark';
-    btn.textContent = dark ? '☀ beige' : '☾ dark';
+    btn.innerHTML = dark ? '☀<span class="tl"> beige</span>' : '☾<span class="tl"> dark</span>';
     btn.setAttribute('aria-label', dark ? 'Zum hellen Beige-Modus wechseln' : 'Zum Dark-Modus wechseln');
   }
 
