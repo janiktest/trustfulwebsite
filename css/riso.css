@@ -95,7 +95,6 @@ pre code { background: none; padding: 0; }
 .mark { background: var(--pink); color: var(--on-color); padding: 0 .3rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .mark-y { background: var(--yellow); color: var(--on-color); padding: 0 .3rem; }
 .accent { color: var(--blue-ink); }
-.hl { text-decoration: underline; text-decoration-color: var(--hl, var(--yellow)); text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
 
 /* Navigation */
 .site-nav {
@@ -140,10 +139,6 @@ pre code { background: none; padding: 0; }
 .proj .go::after { content: " →"; }
 .proj .body { grid-column: 2 / 4; color: var(--muted); font-size: .88rem; }
 .proj .body ul { margin: .3rem 0 0; padding-left: 1.1rem; }
-.proj:nth-of-type(4n+1) { --hl: color-mix(in srgb, var(--yellow) 70%, transparent); }
-.proj:nth-of-type(4n+2) { --hl: color-mix(in srgb, var(--pink) 65%, transparent); }
-.proj:nth-of-type(4n+3) { --hl: color-mix(in srgb, var(--green) 65%, transparent); }
-.proj:nth-of-type(4n+4) { --hl: color-mix(in srgb, var(--blue) 45%, transparent); }
 
 @media (max-width: 560px) {
   .proj { grid-template-columns: 2rem 1fr; }
