@@ -22,6 +22,7 @@
     cardScale: 100, imgMax: 50, hideTitle: false, autoHideNav: false,
     penHalve: true, penExtra: false, penRepeat: true,
     appMode: 'lock', appModeChosen: false, useShortcut: false, shortcutName: 'LernSperre UNLOCK', skipEnabled: true, skipOnceEnabled: true,
+    theme: 'classic', colorMode: 'auto',
   };
   const settings = Object.assign({}, DEFAULTS, LS.get('settings', {}));
   // Einmalige Umstellung auf die neuen Standardwerte (Spaced Repetition, 5 Minuten)
@@ -752,6 +753,10 @@
     range('set-cardscale', 'cardScale', 'out-cardscale', (v) => v + ' %');
     range('set-imgmax', 'imgMax', 'out-imgmax', (v) => v + ' % der Bildschirmhöhe');
     const disp = (id, key) => { const el = $(id); el.checked = settings[key]; el.addEventListener('change', () => { settings[key] = el.checked; saveSettings(); applyDisplay(); }); };
+    const th = $('set-theme'); th.value = settings.theme;
+    th.addEventListener('change', () => setTheme(th.value));
+    const cm = $('set-colormode'); cm.value = settings.colorMode;
+    cm.addEventListener('change', () => { settings.colorMode = cm.value; saveSettings(); applyTheme(); });
     disp('set-hidetitle', 'hideTitle'); disp('set-autohidenav', 'autoHideNav');
     const am = $('set-appmode'); am.value = settings.appMode;
     am.addEventListener('change', () => setAppMode(am.value));
@@ -794,6 +799,22 @@
     document.body.classList.toggle('mode-learn', learnOnly());
     document.querySelectorAll('[data-appmode]').forEach((b) => b.classList.toggle('selected', b.dataset.appmode === settings.appMode));
     if (learnOnly() && $('view-setup').classList.contains('active')) showView('learn');
+  }
+
+  // Design: „Klassisch“ (Standard) oder „Riso Zine“, dazu hell/dunkel/wie das Gerät
+  function setTheme(t) {
+    settings.theme = t === 'riso' ? 'riso' : 'classic';
+    saveSettings();
+    $('set-theme').value = settings.theme;
+    applyTheme();
+  }
+  function applyTheme() {
+    const r = document.documentElement;
+    if (settings.theme === 'riso') r.dataset.theme = 'riso'; else delete r.dataset.theme;
+    if (settings.colorMode === 'light' || settings.colorMode === 'dark') r.dataset.mode = settings.colorMode; else delete r.dataset.mode;
+    document.querySelectorAll('[data-themeopt]').forEach((b) => b.classList.toggle('selected', b.dataset.themeopt === settings.theme));
+    const bg = getComputedStyle(document.body).backgroundColor;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg));
   }
 
   function applyDisplay() {
@@ -886,6 +907,7 @@
     $('ob-back').addEventListener('click', () => { if (obStep > 0) { obStep--; renderOnboarding(); } });
     $('ob-skip').addEventListener('click', () => closeOnboarding(false));
     document.querySelectorAll('[data-appmode]').forEach((b) => b.addEventListener('click', () => { setAppMode(b.dataset.appmode); renderOnboarding(); }));
+    document.querySelectorAll('[data-themeopt]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.themeopt)));
     $('ob-file').addEventListener('change', async (e) => {
       const file = e.target.files[0]; if (!file) return;
       if (await doImport(file, $('ob-import-status'))) renderOnboarding();
@@ -1008,6 +1030,8 @@
     });
 
     bindSettings();
+    applyTheme();
+    if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     await loadData();
     const startView = allCards.length ? 'learn' : 'decks';

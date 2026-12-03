@@ -15,7 +15,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode="light"]) {
     --bg: #17181b;
     --surface: #212226;
     --surface-2: #2b2c31;
@@ -26,6 +26,17 @@
     --accent-text: #0e1220;
     color-scheme: dark;
   }
+}
+:root[data-mode="dark"] {
+  --bg: #17181b;
+  --surface: #212226;
+  --surface-2: #2b2c31;
+  --text: #ececee;
+  --muted: #9a9ca3;
+  --border: #36373d;
+  --accent: #5b8ff0;
+  --accent-text: #0e1220;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -286,3 +297,101 @@ body:not(.mode-learn) .learn-only, body.mode-learn .lock-only { display: none !i
 .sc-remind-off p { margin: 6px 0 10px; font-size: 15px; }
 .sc-remind-on { background: color-mix(in srgb, #2e9d5a 12%, var(--surface)); border-radius: 12px; padding: 10px 12px; font-size: 15px; text-align: left; }
 .sc-remind.is-on .sc-remind-off, .sc-remind:not(.is-on) .sc-remind-on, .sc-remind.only-off.is-on { display: none; }
+
+/* Design-Auswahl in der Einführung */
+.mode-opt .theme-swatch { display: flex; gap: 4px; height: 26px; align-items: center; }
+.theme-swatch i { display: block; width: 14px; height: 14px; border-radius: 3px; }
+.theme-swatch.classic i:nth-child(1) { background: #2f6fdf; }
+.theme-swatch.classic i:nth-child(2) { background: #2e9b5b; }
+.theme-swatch.classic i:nth-child(3) { background: #d4473b; }
+.theme-swatch.riso i { border-radius: 0; border: 1.5px solid #151515; }
+.theme-swatch.riso i:nth-child(1) { background: #ff48b0; }
+.theme-swatch.riso i:nth-child(2) { background: #ffd60a; }
+.theme-swatch.riso i:nth-child(3) { background: #3255ff; }
+
+/* ===== Optionales Design „Riso Zine“ (wie trustful.uk) ===== */
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root[data-theme="riso"] {
+  --bg: #f2e8d5;
+  --surface: #f8f1e3;
+  --surface-2: #eadfc8;
+  --text: #151515;
+  --muted: #655c4c;
+  --border: #cfc2a8;
+  --accent: #ff48b0;
+  --accent-text: #151515;
+  --link: #2440e0;
+  --shadow: #3255ff;
+  --bad: #ff48b0;
+  --hard: #ffd60a;
+  --good: #00b878;
+  --easy: #3255ff;
+  --radius: 4px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="riso"]:not([data-mode="light"]) {
+    --bg: #121212;
+    --surface: #1b1b1b;
+    --surface-2: #262626;
+    --text: #f2ede4;
+    --muted: #9d978c;
+    --border: #3a3a3a;
+    --link: #7b98ff;
+    --shadow: #3d6bff;
+    --hard: #ffe14d;
+    --good: #00d68f;
+    --easy: #3d6bff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="riso"][data-mode="dark"] {
+  --bg: #121212;
+  --surface: #1b1b1b;
+  --surface-2: #262626;
+  --text: #f2ede4;
+  --muted: #9d978c;
+  --border: #3a3a3a;
+  --link: #7b98ff;
+  --shadow: #3d6bff;
+  --hard: #ffe14d;
+  --good: #00d68f;
+  --easy: #3d6bff;
+  color-scheme: dark;
+}
+
+[data-theme="riso"] body { font: 14px/1.6 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; -webkit-font-smoothing: antialiased; }
+[data-theme="riso"] a, [data-theme="riso"] .tok, [data-theme="riso"] .copy, [data-theme="riso"] .step .diy summary { color: var(--link); }
+[data-theme="riso"] .tok { background: color-mix(in srgb, var(--link) 12%, transparent); border-radius: 2px; }
+[data-theme="riso"] .topbar { border-bottom: 2px dashed var(--border); }
+[data-theme="riso"] .topbar h1 { display: inline-block; background: var(--accent); color: var(--accent-text); padding: 0 6px; font-weight: 800; letter-spacing: 0; transform: rotate(-1.5deg); }
+[data-theme="riso"] .tab { font-size: 14px; }
+[data-theme="riso"] .tab.active { color: var(--text); border-bottom: 3px solid var(--accent); font-weight: 700; }
+[data-theme="riso"] .panel { border: 2px dashed var(--border); }
+[data-theme="riso"] .panel h2::before, [data-theme="riso"] .ob-step h2::before { content: "✶ "; color: var(--accent); }
+[data-theme="riso"] .btn { border-radius: 4px; border: 2px solid var(--text); }
+[data-theme="riso"] .btn.primary { box-shadow: 3px 3px 0 var(--text); }
+[data-theme="riso"] .btn.primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--text); }
+[data-theme="riso"] .btn.secondary { background: none; border-color: var(--text); box-shadow: 3px 3px 0 var(--shadow); }
+[data-theme="riso"] .btn.ghost { border-color: transparent; }
+[data-theme="riso"] .btn.danger { border-color: var(--bad); color: var(--bad); }
+[data-theme="riso"] .btn.bad, [data-theme="riso"] .btn.hard, [data-theme="riso"] .btn.good { color: #151515; border-color: #151515; }
+[data-theme="riso"] .btn.easy { color: #fff; border-color: #151515; }
+[data-theme="riso"] .card-frame { border: 2px solid var(--text); border-radius: 4px; box-shadow: 5px 5px 0 var(--shadow); }
+[data-theme="riso"] .progress { font-size: 13px; }
+[data-theme="riso"] .penalty { color: var(--bad); }
+[data-theme="riso"] .status-icon { border-radius: 4px; color: #151515; border: 2px solid var(--text); transform: rotate(-3deg); }
+[data-theme="riso"] .form input[type=number], [data-theme="riso"] .form input[type=text], [data-theme="riso"] .form select { border-radius: 4px; border: 2px solid var(--border); font-family: inherit; }
+[data-theme="riso"] .note, [data-theme="riso"] .import-status, [data-theme="riso"] .flow-step, [data-theme="riso"] .ob-list li, [data-theme="riso"] .sc, [data-theme="riso"] .sc-action, [data-theme="riso"] .sc-row, [data-theme="riso"] .diy, [data-theme="riso"] .test-box { border-radius: 4px; }
+[data-theme="riso"] .note { border-left: 4px solid var(--accent); }
+[data-theme="riso"] .step-num { border-radius: 4px; color: #151515; }
+[data-theme="riso"] .toast { border-radius: 4px; font-family: inherit; }
+[data-theme="riso"] .ob-card { border: 2px solid var(--text); border-radius: 6px; box-shadow: 6px 6px 0 var(--accent); }
+[data-theme="riso"] .ob-dots span, [data-theme="riso"] .ob-dots span.on { border-radius: 2px; }
+[data-theme="riso"] .mode-opt { border-radius: 4px; border: 2px solid var(--border); }
+[data-theme="riso"] .mode-opt.selected { border-color: var(--text); box-shadow: 3px 3px 0 var(--accent); }
+[data-theme="riso"] .skipped-row .thumb { border-radius: 2px; }
+[data-theme="riso"] .form .row select { max-width: 62%; min-width: 0; }

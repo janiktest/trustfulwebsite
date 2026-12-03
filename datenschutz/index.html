@@ -6,59 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Datenschutzerklärung · trustful</title>
-    <style>
-        :root {
-            --bg: #f6f5f2;
-            --text: #1d1e21;
-            --muted: #5f6167;
-            --link: #2f6fdf;
-            --border: #dedbd3;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #17181b;
-                --text: #ececee;
-                --muted: #a3a5ac;
-                --link: #7aa7ff;
-                --border: #33343a;
-            }
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        main {
-            max-width: 46rem;
-            margin: 0 auto;
-            padding: 2rem 1rem 4rem;
-        }
-
-        h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
-        h2 { font-size: 1.25rem; margin: 2.2rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-        h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
-        a { color: var(--link); }
-        .muted { color: var(--muted); }
-        .back { display: inline-block; margin-bottom: 1.5rem; }
-        ul { padding-left: 1.3rem; }
-        address { font-style: normal; }
-        .email { white-space: nowrap; }
-        .at { display: inline-block; width: 1.05em; height: 1.2em; vertical-align: -0.25em; fill: currentColor; }
-    </style>
+    <meta name="theme-color" content="#f2e8d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../css/riso.css">
+    <script src="../js/theme.js"></script>
 </head>
 
 <body>
-    <main>
-        <a class="back" href="../">← Zurück zur Startseite</a> · <a href="../impressum/">Impressum</a>
+    <nav class="site-nav">
+        <a class="brand" href="../">trustful</a>
+        <div class="links">
+            <a href="../#projects">arbeiten</a>
+            <a href="../impressum/">impressum</a>
+            <a href="../datenschutz/">datenschutz</a>
+            <button type="button" class="theme-toggle">☾ dark</button>
+        </div>
+    </nav>
+    <main class="page">
 
-        <h1>Datenschutzerklärung</h1>
-        <p class="muted">Stand: 23. November 2026</p>
+        <h1><span class="mark">Datenschutzerklärung</span></h1>
+        <p class="muted">Stand: 3. Dezember 2026</p>
 
         <p>Hier steht, welche personenbezogenen Daten beim Besuch von trustful.uk und bei der Nutzung von LernSperre
             verarbeitet werden. Kurz gesagt: Ich selbst sammle keine Daten. Es gibt keine Cookies, kein Tracking, keine
@@ -91,9 +58,12 @@
                 target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 
         <h2>3. Keine externen Dienste, keine Cookies</h2>
-        <p>Alle Dateien dieser Website (Icons, Stylesheets, Skripte) liegen auf demselben Server. Beim Aufruf
+        <p>Alle Dateien dieser Website (Icons, Schriftarten, Stylesheets, Skripte) liegen auf demselben Server. Beim Aufruf
             werden keine Inhalte von Drittanbietern wie Google Fonts oder externen CDNs nachgeladen. Es werden keine
             Cookies gesetzt und keine Tracking- oder Analyse-Dienste eingesetzt.</p>
+        <p>Wenn du oben zwischen Dark- und Beige-Modus umschaltest, merkt sich dein Browser diese Auswahl im
+            <em>localStorage</em>. Sie bleibt nur auf deinem Gerät und wird nicht übertragen. Ohne Auswahl richtet sich
+            die Seite nach der Einstellung deines Geräts.</p>
 
         <h2>4. LernSperre: Speicherung nur auf deinem Gerät</h2>
         <p>Die Web-App LernSperre (<a href="../lernsperre/">trustful.uk/lernsperre</a>) speichert Daten ausschließlich lokal

@@ -7,7 +7,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)">
   <title>LernSperre</title>
-  <link rel="stylesheet" href="style.css?v=15">
+  <script>try{var s=JSON.parse(localStorage.getItem('ankilock.settings')||'{}'),r=document.documentElement;if(s.theme==='riso')r.dataset.theme='riso';if(s.colorMode==='light'||s.colorMode==='dark')r.dataset.mode=s.colorMode;}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <div id="nav-handle" class="nav-handle" aria-label="Menü anzeigen"></div>
@@ -45,6 +46,11 @@
         </div>
         <p class="note ob-not-ios hidden">Du bist gerade nicht auf einem iPhone oder iPad, deshalb ist „Nur lernen“ vorausgewählt. Die Sperre funktioniert nur auf iPhone und iPad. Für Ubuntu gibt es <a href="../lernsperre-ubuntu/" target="_blank">LernSperre für Ubuntu</a>.</p>
         <p class="note lock-only">📌 Nutze diese Seite in <b>Safari</b>, nicht als Home-Bildschirm-App.</p>
+        <p class="ob-choose-label"><b>Welches Design möchtest du?</b></p>
+        <div class="mode-choice">
+          <button type="button" class="mode-opt" data-themeopt="classic"><span class="theme-swatch classic"><i></i><i></i><i></i></span><b>Klassisch</b><small>Das bisherige, schlichte Design.</small></button>
+          <button type="button" class="mode-opt" data-themeopt="riso"><span class="theme-swatch riso"><i></i><i></i><i></i></span><b>Riso Zine</b><small>Monospace mit knalligen Farben, in Beige oder Dunkel.</small></button>
+        </div>
         <p class="muted small">Du kannst das jederzeit unter Einstellungen ändern.</p>
         <p class="muted small">LernSperre funktioniert mit Anki-Decks (.apkg), ist aber nicht mit Anki oder Ankitects verbunden.</p>
       </section>
@@ -220,6 +226,21 @@
       </div>
       <div class="panel form">
         <h2>Anzeige</h2>
+        <label class="row">
+          <span>Design</span>
+          <select id="set-theme">
+            <option value="classic">Klassisch (Standard)</option>
+            <option value="riso">Riso Zine</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Hell oder dunkel</span>
+          <select id="set-colormode">
+            <option value="auto">Wie das Gerät</option>
+            <option value="light">Hell</option>
+            <option value="dark">Dunkel</option>
+          </select>
+        </label>
         <label class="row stack">
           <span>Kartengröße <output id="out-cardscale"></output></span>
           <input type="range" id="set-cardscale" min="50" max="160" step="5">
@@ -260,7 +281,7 @@
         <button class="btn danger" id="btn-reset-srs">Lernfortschritt zurücksetzen</button>
         <button class="btn secondary" id="btn-show-intro">Einführung erneut zeigen</button>
         <p class="muted small">LernSperre funktioniert mit Anki-Decks (.apkg), ist aber ein unabhängiges Projekt und nicht mit Anki oder Ankitects verbunden.</p>
-        <p class="muted version">Version 15 · Siehst du etwas nicht? Seite neu laden (Safari: Adressleiste → ↻).</p>
+        <p class="muted version">Version 16 · Siehst du etwas nicht? Seite neu laden (Safari: Adressleiste → ↻).</p>
         <p class="muted small">Am Linux-Computer lernen? <a href="../lernsperre-ubuntu/" target="_blank">LernSperre für Ubuntu</a> sperrt Webseiten am Desktop, bis du in Anki gelernt hast.</p>
         <p class="muted"><a href="../impressum/">Impressum</a> · <a href="../datenschutz/">Datenschutzerklärung</a></p>
       </div>
@@ -398,6 +419,6 @@
   <script src="vendor/jszip.min.js"></script>
   <script src="vendor/fzstd.js"></script>
   <script src="vendor/sql-wasm.js"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
