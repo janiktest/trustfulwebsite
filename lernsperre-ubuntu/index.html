@@ -6,87 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="LernSperre für Ubuntu: sperrt YouTube, Instagram & Co. nach einer einstellbaren Zeit, bis du in Anki gelernt hast. Kostenlos als .deb-Paket.">
     <title>LernSperre für Ubuntu · trustful</title>
-    <style>
-        :root {
-            --bg: #f6f5f2;
-            --text: #1d1e21;
-            --muted: #5f6167;
-            --link: #2f6fdf;
-            --border: #dedbd3;
-            --card: #ffffff;
-            --accent: #e95420;
-            --accent-text: #ffffff;
-            --code-bg: #ecebe6;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #17181b;
-                --text: #ececee;
-                --muted: #a3a5ac;
-                --link: #7aa7ff;
-                --border: #33343a;
-                --card: #212226;
-                --code-bg: #26272c;
-            }
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        main {
-            max-width: 46rem;
-            margin: 0 auto;
-            padding: 2rem 1rem 4rem;
-        }
-
-        h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
-        h2 { font-size: 1.25rem; margin: 2.2rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-        a { color: var(--link); }
-        .muted { color: var(--muted); }
-        .small { font-size: .9rem; }
-        .back { display: inline-block; margin-bottom: 1.5rem; }
-        ul, ol { padding-left: 1.3rem; }
-        li { margin: .25rem 0; }
-        .lead { font-size: 1.15rem; margin: .5rem 0 1.2rem; }
-        .hero-img { display: block; width: 100%; max-width: 30rem; height: auto; border-radius: 10px; border: 1px solid var(--border); margin: 1.2rem 0; }
-        .btn {
-            display: inline-block;
-            padding: .7rem 1.2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            margin: .3rem .4rem .3rem 0;
-        }
-        .btn-primary { background: var(--accent); color: var(--accent-text); }
-        .btn-secondary { border: 1px solid var(--border); color: var(--text); background: var(--card); }
-        .box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: .9rem 1.1rem;
-            margin: 1.2rem 0;
-        }
-        .box p { margin: .3rem 0; }
-        code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; }
-        code { background: var(--code-bg); padding: .1rem .3rem; border-radius: 4px; }
-        pre { background: var(--code-bg); padding: .7rem .9rem; border-radius: 8px; overflow-x: auto; }
-        pre code { background: none; padding: 0; }
-        footer { margin-top: 3rem; }
-    </style>
+    <meta name="theme-color" content="#f2e8d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../css/riso.css">
+    <script src="../js/theme.js"></script>
 </head>
 
 <body>
-    <main>
-        <a class="back" href="../">← Zurück zur Startseite</a>
+    <nav class="site-nav">
+        <a class="brand" href="../">trustful</a>
+        <div class="links">
+            <a href="../#projects">arbeiten</a>
+            <a href="../impressum/">impressum</a>
+            <a href="../datenschutz/">datenschutz</a>
+            <button type="button" class="theme-toggle">☾ dark</button>
+        </div>
+    </nav>
+    <main class="page">
 
-        <h1>LernSperre für Ubuntu</h1>
+        <h1><span class="mark">LernSperre für Ubuntu</span></h1>
         <p class="lead">Sperrt YouTube, Instagram &amp; Co. nach einer einstellbaren Zeit, bis du in Anki gelernt hast.
             Für Ubuntu mit GNOME, funktioniert mit der offiziellen Anki-App am Computer.</p>
 

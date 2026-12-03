@@ -1,142 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Bootstrap -->
-    <!-- Bootstrap 4.5.0, lokal gehostet (keine Verbindung zu einem CDN) -->
-    <link rel="stylesheet" href="vendor/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#f2e8d5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/riso.css">
+    <script src="js/theme.js"></script>
     <title>trustful</title>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar fixed-top navbar-dark bg-light shadow justify-content-end" id="navbar">
-
-        <ul class="nav">
-            <li class="nav-item">
-                <a class="nav-link" href="#welcome-section">Über</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#projects">Arbeiten</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#contact">Kontakt</a>
-            </li>
-        </ul>
+    <nav class="site-nav">
+        <a class="brand" href="#top">trustful</a>
+        <div class="links">
+            <a href="#projects">arbeiten</a>
+            <a href="#contact">kontakt</a>
+            <button type="button" class="theme-toggle">☾ dark</button>
+        </div>
     </nav>
 
-    <main class="container-fluid px-0">
+    <main class="wrap" id="top">
 
-
-        <!-- Welcome section -->
-        <section class="section welcome-section bg-secondary text-white text-center" id="welcome-section">
-
-            <div class="welcome-section__text-box" id="welcome-msg">
-                <h1 class="welcome-section__text-box--main">Vertrauenserweckende Webseite</h1>
-                <p class="welcome-section__text-box--sub">Made by Janik</p>
-            </div>
+        <section class="hero">
+            <h1><span class="mark">Vertrauenserweckende</span> <span class="wavy">Webseite</span></h1>
+            <p>made by Janik</p>
         </section>
 
-        <!-- Projects -->
-        <section class="projects-section section bg-light" id="projects">
+        <section id="projects">
+            <p class="sec">projekte</p>
 
-            <h2 class="section-heading">"Projekte"</h2>
-
-            <div class="grid card-deck">
-
-                <div class="project-tile card border-primary">
-                    <div class="card-header bg-primary text-white">Eigener Blog</div>
-                    <img src="images/mataroa.PNG" class="card-img card-img-top" alt="Picture of some posts">
-                    <div class="card-body">
-                        <div class="card-title">Beschreibung</div>
-                        <ul class="technologies">
-                            <li>gehostet auf <a target="_blank" href="https://jnk.mataroa.blog/">mataroa.blog</a></li>
-                            <li>Hauptsächlich Schule und Technologien</li>
-                            <li>relativ wenig Aktivität</li>
-                           
-                        </ul>
-                        <a target="_blank" href="https://jnk.mataroa.blog/" class="card-btn btn btn-primary">Verknüpfung Blog</a>
-                    </div>
+            <article class="proj">
+                <span class="n">01</span>
+                <h3><span class="hl">Eigener Blog</span></h3>
+                <a class="go" target="_blank" rel="noopener" href="https://jnk.mataroa.blog/">blog</a>
+                <div class="body">
+                    <ul>
+                        <li>gehostet auf <a target="_blank" rel="noopener" href="https://jnk.mataroa.blog/">mataroa.blog</a></li>
+                        <li>Hauptsächlich Schule und Technologien</li>
+                        <li>relativ wenig Aktivität</li>
+                    </ul>
                 </div>
+            </article>
 
-                <div class="project-tile card border-primary">
-                    <div class="card-header bg-primary text-white">LernSperre für iOS</div>
-                    <img src="images/lernsperre.png" class="card-img card-img-top" alt="LernSperre auf einem iPhone: eine Lernkarte mit Bewertungs-Buttons">
-                    <div class="card-body">
-                        <div class="card-title">Beschreibung</div>
-                        <ul class="technologies">
-                            <li>Web-App: erst eine Anki-Karte lernen, dann Instagram &amp; Co. öffnen</li>
-                            <li>Sperre gemacht für iPhone und iPad (Safari und Kurzbefehle-App)</li>
-                            <li>Ohne iPhone? Im Modus „Nur lernen“ als normale Lern-App nutzbar</li>
-                            <li><small>Unabhängiges Projekt, nicht mit Anki oder Ankitects verbunden</small></li>
-                            <li>Import eigener <a target="_blank" href="https://apps.ankiweb.net/">Anki</a>-Decks (.apkg) inkl. Bildern, alles bleibt lokal im Browser</li>
-                            <li>Spaced Repetition, einstellbare Freizeit und Strafen bei Fehlern</li>
-                            <li>Sperre über iOS-Kurzbefehle und Automationen</li>
-                        </ul>
-                        <a href="lernsperre/" class="card-btn btn btn-primary">Zu LernSperre</a>
-                    </div>
+            <article class="proj">
+                <span class="n">02</span>
+                <h3><span class="hl">LernSperre für iOS</span></h3>
+                <a class="go" href="lernsperre/">öffnen</a>
+                <div class="body">
+                    <ul>
+                        <li>Web-App: erst eine Anki-Karte lernen, dann Instagram &amp; Co. öffnen</li>
+                        <li>Sperre gemacht für iPhone und iPad (Safari und Kurzbefehle-App)</li>
+                        <li>Ohne iPhone? Im Modus „Nur lernen“ als normale Lern-App nutzbar</li>
+                        <li>Import eigener <a target="_blank" rel="noopener" href="https://apps.ankiweb.net/">Anki</a>-Decks (.apkg) inkl. Bildern, alles bleibt lokal im Browser</li>
+                        <li>Spaced Repetition, einstellbare Freizeit und Strafen bei Fehlern</li>
+                        <li>Sperre über iOS-Kurzbefehle und Automationen</li>
+                        <li><small>Unabhängiges Projekt, nicht mit Anki oder Ankitects verbunden</small></li>
+                    </ul>
                 </div>
+            </article>
 
-                <div class="project-tile card border-primary">
-                    <div class="card-header bg-primary text-white">LernSperre für Ubuntu</div>
-                    <img src="images/lernsperre-ubuntu.png" class="card-img card-img-top" alt="Illustration: Vollbild-Sperre auf einem Ubuntu-Desktop mit dem Hinweis, erst in Anki zu lernen">
-                    <div class="card-body">
-                        <div class="card-title">Beschreibung</div>
-                        <ul class="technologies">
-                            <li>Programm für Ubuntu mit GNOME: sperrt YouTube, Instagram &amp; Co. nach einer einstellbaren Zeit</li>
-                            <li>Entsperren durch Lernen in der Anki-App am Computer (Zeit oder Anzahl Karten)</li>
-                            <li>Restzeit und Menü oben rechts in der Leiste, optional XP, Level und Erfolge</li>
-                            <li>Installation als .deb-Paket, Quellcode offen auf GitHub</li>
-                            <li><small>Unabhängiges Projekt, nicht mit Anki oder Ankitects verbunden</small></li>
-                        </ul>
-                        <a href="lernsperre-ubuntu/" class="card-btn btn btn-primary">Zu LernSperre für Ubuntu</a>
-                    </div>
+            <article class="proj">
+                <span class="n">03</span>
+                <h3><span class="hl">LernSperre für Ubuntu</span></h3>
+                <a class="go" href="lernsperre-ubuntu/">öffnen</a>
+                <div class="body">
+                    <ul>
+                        <li>Programm für Ubuntu mit GNOME: sperrt YouTube, Instagram &amp; Co. nach einer einstellbaren Zeit</li>
+                        <li>Entsperren durch Lernen in der Anki-App am Computer (Zeit oder Anzahl Karten)</li>
+                        <li>Restzeit und Menü oben rechts in der Leiste, optional XP, Level und Erfolge</li>
+                        <li>Installation als .deb-Paket, Quellcode offen auf GitHub</li>
+                        <li><small>Unabhängiges Projekt, nicht mit Anki oder Ankitects verbunden</small></li>
+                    </ul>
                 </div>
+            </article>
 
-                <div class="project-tile card border-primary">
-                    <div class="card-header bg-primary text-white">Weitere GitHub-Projekte</div>
-                    <img src="images/github_profile.PNG" class="card-img card-img-top"
-                        alt="Bildschirmfoto des GitHub Profiles">
-                    <div class="card-body">
-                        <div class="card-title">Öffentlich auf GitHub</div>
-                        <ul class="technologies">
-                            <li>Diese Webseite inklusive LernSperre für iOS: <a target="_blank" href="https://github.com/janiktest/trustfulwebsite">trustfulwebsite</a></li>
-                            <li>LernSperre für Ubuntu: <a target="_blank" href="https://github.com/janiktest/lernsperre">lernsperre</a></li>
-                        </ul>
-                        <p>Weitere Projekte sind gerade noch privat. Zukünftige Projekte siehst du hier:</p>
-                        <a target="_blank" href="https://github.com/janiktest" class="card-btn btn btn-primary">Zum GitHub-Profil</a>
-                    </div>
+            <article class="proj">
+                <span class="n">04</span>
+                <h3><span class="hl">Weitere GitHub-Projekte</span></h3>
+                <a class="go" target="_blank" rel="noopener" href="https://github.com/janiktest">github</a>
+                <div class="body">
+                    <ul>
+                        <li>Diese Webseite inklusive LernSperre für iOS: <a target="_blank" rel="noopener" href="https://github.com/janiktest/trustfulwebsite">trustfulwebsite</a></li>
+                        <li>LernSperre für Ubuntu: <a target="_blank" rel="noopener" href="https://github.com/janiktest/lernsperre">lernsperre</a></li>
+                        <li>Weitere Projekte sind gerade noch privat.</li>
+                    </ul>
                 </div>
-
-
-            </div>
+            </article>
         </section>
 
-        <section class="section contact-section" id="contact">
-            <h2 class="section-heading">Sende mir eine Nachricht</h2>
-
-            <ul class="contact-options">
-
-                <li class="contact-option">
-                    <a class="contact-option__link" id="github-link" target="_blank" href="https://github.com/janiktest">
-                        <svg class="contact-option__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub
-                    </a>
-                </li>
-                <li class="contact-option">
-                    <a class="contact-option__link" id="mastodon-link" target="_blank" href="https://mastodon.social/@jqnik">
-                        <svg class="contact-option__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></svg> Mastodon
-                    </a>
-                </li>
+        <section class="contact" id="contact">
+            <p class="sec">kontakt</p>
+            <p>Sende mir eine Nachricht:</p>
+            <ul>
+                <li><a id="github-link" target="_blank" rel="noopener" href="https://github.com/janiktest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a></li>
+                <li><a id="mastodon-link" target="_blank" rel="noopener" href="https://mastodon.social/@jqnik"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></svg> Mastodon</a></li>
             </ul>
         </section>
-        
+
     </main>
 
     <footer class="site-footer">
-        <a href="impressum/">Impressum</a> · <a href="datenschutz/">Datenschutz</a>
+        <span>trustful.uk</span>
+        <span><a href="impressum/">Impressum</a> · <a href="datenschutz/">Datenschutz</a></span>
     </footer>
 </body>
 
