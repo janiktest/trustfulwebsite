@@ -102,8 +102,8 @@ pre code { background: none; padding: 0; }
   display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; justify-content: space-between;
   border-bottom: 2px dashed var(--line);
 }
-.brand { color: var(--blue-ink); font-weight: 700; text-decoration: none; }
-.brand:hover { color: var(--blue-ink); }
+.brand { color: var(--blue-ink); font-weight: 800; font-size: 1.05rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.brand:hover { color: var(--pink-ink); }
 .site-nav .links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; }
 .site-nav .links a { color: var(--muted); text-decoration: none; }
 .site-nav .links a:hover { color: var(--pink-ink); }
